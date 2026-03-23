@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sristi! ❤️</title>
+    <style>
+        :root { --pink: #ff4d6d; --soft: #fff0f3; --dark: #590d22; }
+        body { margin: 0; font-family: 'Arial', sans-serif; background: var(--soft); color: var(--dark); display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        
+        .box { background: white; padding: 40px; border-radius: 40px; box-shadow: 0 20px 50px rgba(255, 77, 109, 0.2); text-align: center; max-width: 450px; width: 90%; border: 3px solid #ffccd5; position: relative; }
+        .page { display: none; animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .active { display: block; }
+        
+        h1 { font-size: 2.1rem; color: var(--pink); margin-top: 0; }
+        .gift-tag { background: #ffccd5; color: var(--dark); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .emoji { font-size: 90px; margin: 20px 0; display: block; animation: float 3s ease-in-out infinite; }
+        .msg { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; color: #444; }
+        
+        .btn { background: var(--pink); color: white; border: none; padding: 18px 40px; font-size: 1.1rem; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(255, 77, 109, 0.5); }
+        .btn-small { background: #4cc9f0; padding: 10px 20px; font-size: 0.9rem; }
+
+        @keyframes popIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        
+        .letter { text-align: left; background: #fff5f7; padding: 20px; border-radius: 20px; border-left: 6px solid var(--pink); font-size: 0.95rem; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div id="p1" class="page active">
+            <h1>HAPPY BIRTHDAY SRISTI! 🎂🎉</h1>
+            <span class="emoji">🎁</span>
+            <p class="msg">Today is your day! I have prepared a series of virtual gifts for you to unwrap. Ready to see the first one?</p>
+            <button class="btn" onclick="start()">UNWRAP MY GIFTS ✨</button>
+        </div>
+
+        <div id="p2" class="page">
+            <span class="gift-tag">Gift #1</span>
+            <h1>Sweetest Wish! 🍫</h1>
+            <span class="emoji">🍫</span>
+            <p class="msg">Happy Birthday, Sristi! I'm gifting you these chocolates because your presence in my life is the sweetest treat I could ever ask for. You make every day better!</p>
+            <button class="btn" onclick="go(3)">Open Next Gift →</button>
+        </div>
+
+        <div id="p3" class="page">
+            <span class="gift-tag">Gift #2</span>
+            <h1>Blooming Love! 💐</h1>
+            <span class="emoji">🌸</span>
+            <p class="msg">Wishing you a beautiful birthday! I gift you these flowers because you make my life colorful. Just like them, you are rare and precious to me.</p>
+            <button class="btn" onclick="go(4)">Next Surprise →</button>
+        </div>
+
+        <div id="p4" class="page">
+            <span class="gift-tag">Gift #3</span>
+            <h1>My Whole Universe! 🌌</h1>
+            <span class="emoji">🌙✨</span>
+            <p class="msg">Happy Birthday, Sristi. They say the universe is expanding, and that’s exactly how I feel about us. I gift you this piece of the galaxy as a reminder that you are my constant. You are the stillness in my chaos and the light that guides me home, no matter how far I wander..</p>
+            <button class="btn" onclick="go(5)">What's Next? →</button>
+        </div>
+
+        <div id="p5" class="page">
+            <span class="gift-tag">A Special Wish</span>
+            <h1>Maruti's Turn! 🐾</h1>
+            <span class="emoji" id="cat-emoji">🐱</span>
+            <p class="msg" id="cat-msg"><strong>Maruti says:</strong> "Meow! Happy Birthday Sristi! I promise to let you sleep in today... maybe. Give me a treat and I'll tell you a secret!"</p>
+            <button class="btn btn-small" onclick="feedCat()">🍗 Feed Maruti</button>
+            <br><br>
+            <button class="btn" onclick="go(6)">The Final Gift ❤️</button>
+        </div>
+
+      <div id="p6" class="page">
+    <h1>Beyond the Screen ❤️</h1>
+    <div class="letter-content">
+        <p><strong>Dearest Sristi,</strong></p>
+        <p>Happy Birthday. You are, without question, the most important person in my life. While these gifts today were virtual, I want you to know that the love, loyalty, and support behind them are very real. Consider these a placeholder for the real celebrations we will have together soon.</p>
+        
+        <p>I know your exams are right around the corner. While you're working hard, remember that I am your biggest cheerleader. I have complete faith in you—take a deep breath, stay calm, and know that I’m right here beside you through it all.</p>
+        
+        <p>You deserve a world full of happiness, success, and peace. I can't wait to celebrate many more birthdays with you and Maruti by our side.</p>
+        
+        <p>Go ace those exams, and then let’s turn these virtual gifts into real memories.</p>
+        
+        <p>Always yours,<br><strong>Aru</strong></p>
+    </div>
+</div>
+    </div>
+
+    <audio id="bdayMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const audio = document.getElementById('bdayMusic');
+
+        function start() {
+            audio.play().catch(e => console.log("Audio ready after interaction"));
+            go(2);
+        }
+
+        function go(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + num).classList.add('active');
+            
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ffffff', '#ffccd5']
+            });
+        }
+
+        function feedCat() {
+            document.getElementById('cat-emoji').innerText = "😺";
+            document.getElementById('cat-msg').innerHTML = "<strong>Maruti says:</strong> *Purrrrrrr*... Happy Birthday Sristi! That was yummy! I love you even more than tuna today!";
+            confetti({ particleCount: 50, spread: 50, colors: ['#4cc9f0'] });
+        }
+    </script>
+</body>
+</html>
